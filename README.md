@@ -1,25 +1,63 @@
-# Poli.
-Introducting Poli, a platform designed the break the cycle of political isolation and misinformation. 
-We recognize that many of us grew up disengaged from politics — often fed one-sided narratives by algorithm-driven news feeds. Thus, we built Poli to provide balanced, factual insights into political content. Using a modern, conversational chatbot interface, users can easily input political texts or speeches and receive analysis on its bias, extremity, subjectivity, and factual accuracy. Our mission is to make political education accessible and help users form well-rounded opinions, paving the way for a more informed, critically engaged society. Looking forward, we aim to expand Poli’s reach globally and enhance the experience with interactive, personalized features for users to deepen their understanding and engagement.
+# Senty — Bias Analysis Platform
+
+A conversational platform for analyzing bias in any casual written work — news articles, blogs, opinion pieces, social media posts, or public speeches. Built on the principle that truly neutral text requires no adjectives, since descriptive language is the primary vehicle through which bias enters writing.
 
 ## Inspiration
-Our inspiration came from questioning how we consumed political content. In a simple experiment, we created two separate accounts on popular news and social media apps, Instagram and TikTok, to see what would happen if we only interacted with one unique side of the political spectrum. The results were stark: each account became a bubble of homogeneous opinions, drastically opposing the views of the other side. Content from either account mirrored the same magnitude of bias. This confirmed our suspicion that politics in algorithm-driven platforms tend to create echo chambers—filtering out diverse viewpoints and leaving users with a one-sided narrative. This spurred us to develop a platform where users can explore political content, ask questions in a judgment-free environment, and gain insights that empower you to form well-rounded opinions about the news and political decisions affecting our communities.
 
-## What it does
-Poli offers a non-intimidating, accessible way for anyone to engage with politics, regardless of their previous level of interest or expertise. The user starts by copy and pasting a snippet from any political article, speech, social media post, or form of opinion. Poli then leverages generative AI, large datasets, and logical reasoning to analyze the content for three indexes: extremity, subjectivity, and accuracy, which it rates out of 10 through analysis of key words and phrases. Poli also notes the keypoints and educational takeaways of the topic related to the text. Our goal is to provide balanced, factual information that allows users to see multiple perspectives. Poli not only educates on the fundamentals of governing bodies and political processes, but also helps users assess whether a text or speech carries any inadvertent bias, ensuring that you’re exposed to both sides of every issue without the interference of skewed algorithms or propaganda.
+Our inspiration came from a simple experiment: we created two separate accounts on Instagram and TikTok and interacted exclusively with opposing sides of the political spectrum. The results were stark — each account became a bubble of homogeneous opinions, with content on either side mirroring the same magnitude of bias. Algorithm-driven platforms don't just reflect our views; they amplify and entrench them.
 
-## How we built it
-We built the platform using FastAPI and Python, validating user input using Pydantic models. It processes both plain text and web content using BeautifulSoup and analyzes the input using OpenAI's GPT-3.5 API, which returns structured JSON data including a concise summary, educational insights, and analysis with numerical ratings of the text's tone, bias, and factual accuracy. The API targets specific words and phrases to determine emotional valence and compares information to OpenAI's database. The frontend is built with React and CSS, offering a user-friendly, chat-based interface with features like SVG-based rating circles. As users submit queries, the frontend communicates with the backend through REST API endpoints and the Requests Python Library.
+This confirmed that echo chambers aren't accidental — they're structural. We built Senty to give users a way to step outside that structure and see the text in front of them for what it actually is.
 
-## Challenges we ran into
-One of our primary struggles was ensuring proper communication between the frontend and backend. As this was our first time working with HTTP requests, we took steps to handle errors and troubleshoot. For instance, we included specific try-catch statements in certain methods in our backend code to find to root of potential issues. We also leveraged Postman to test our API endpoints and simulate requests, enabling us to pinpoint discrepancies in response formats. Another major challenge was figuring out how to source appropriate datasets for comparison. We needed to ensure that the data was relevant and comprehensive as well as unbiased. We also had to consider limitations of certain generative AI APIs and issues with the recency of user queries.
+## What It Does
 
-## Accomplishments that we're proud of 
-We are proud of our ability to turn a nuanced topic into a user-friendly platform. Politics can often feel overwhelming, especially with the complexity of biases and opinions. By breaking down these complex elements into clear, understandable analyses, we've made it easier for users to navigate political content and form informed opinions. Our intuitive, conversational interface simplifies the learning process so users of all backgorunds can engage with the material and understand all sides of the topic. 
+Senty offers a non-intimidating, accessible way for anyone to interrogate written content. Paste any text — an article, a speech, a tweet, a blog post — and Senty analyzes it across three dimensions:
 
-## Demo
-<!--        [![IMAGE ALT TEXT](http://img.youtube.com/vi/x5aTKS9r0dA/0.jpg)](http://www.youtube.com/watch?v=x5aTKS9r0dA "Harmoni Health Demo")      -->
+- **Extremity** — how far the language deviates from neutral ground
+- **Subjectivity** — the ratio of opinion to fact in the writing
+- **Factual Accuracy** — how well claims hold up against known information
 
-## What's next for Poli.
-Looking ahead, our vision for Poli is to evolve into a comprehensive platform for civic education and expand beyond just the US. We especially plan to bolster the educational experience by adding interactive features and personalized content that further enrich the learning experience, ensuring that users not only stay informed but also become active, critical thinkers in today’s complex political landscape.
-Poli is more than just an app — it’s a step toward a more balanced, informed society where every individual has the opportunity to see the full picture, free from the limitations of echo chambers and misinformation.
+Each dimension is scored out of 10. The analysis fixates on adjective usage alongside broader linguistic patterns, since adjectives are the primary mechanism through which writers inject perspective into otherwise factual statements. Senty also surfaces key points and educational takeaways relevant to the content.
+
+## How We Built It
+
+- **Backend:** FastAPI with Pydantic validation for structured input handling
+- **Analysis:** OpenAI's GPT-3.5 returns structured JSON including a summary, educational insights, and numerical ratings across all three dimensions
+- **Scraping:** BeautifulSoup handles direct URL ingestion so users can submit links instead of raw text
+- **Frontend:** React with a chat-based interface and SVG-based rating visualizations
+- **Communication:** REST API endpoints bridging frontend and backend via the Requests library
+
+## Challenges
+
+The biggest technical hurdle was ensuring clean communication between frontend and backend — our first time working extensively with HTTP requests. We used Postman to test endpoints and simulate requests, which helped us pinpoint response format discrepancies early. On the analysis side, sourcing unbiased reference data and working within the recency limitations of generative AI APIs required careful scoping of what Senty claims to measure.
+
+## What's Next
+
+The most immediate priority is packaging Senty as a browser extension — running passively in the background as you browse, automatically analyzing the text on any page you visit and surfacing a small notification with the extremity, subjectivity, and accuracy scores without interrupting your reading. No copy-pasting required; the analysis comes to you.
+
+Beyond that, we want to expand Senty's linguistic model beyond adjectives into adverbs, framing language, and passive voice constructions — all common bias vectors that are harder to detect. Further out, a side-by-side comparison mode would let users analyze multiple sources covering the same event and directly contrast how language shifts across outlets.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- Python 3.x
+- OpenAI API key
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+### Backend
+
+```bash
+cd politi-checker
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+Open [http://localhost:3000](http://localhost:3000) to use the app.
